@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Горная фотогалерея</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 24px 12px;
+      background: #16201d;
+      color: white;
+      font-family: system-ui, sans-serif;
+    }
+
+    .carousel {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 2fr 1fr;
+      align-items: center;
+      gap: 8px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .slide {
+      display: block;
+      width: 100%;
+      height: clamp(110px, 30vw, 320px);
+      object-fit: cover;
+      border-radius: 12px;
+    }
+
+    .centre {
+      position: relative;
+      min-width: 0;
+    }
+
+    .centre .slide {
+      height: clamp(160px, 42vw, 440px);
+    }
+
+    button {
+      cursor: pointer;
+      border: 0;
+      border-radius: 999px;
+      padding: 9px 14px;
+      background: #17211ee6;
+      color: white;
+      font: inherit;
+    }
+
+    .arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    .previous { left: 6px; }
+    .next { right: 6px; }
+
+    .thumbnail {
+      position: absolute;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 54px;
+      height: 54px;
+      padding: 0;
+      border: 2px solid white;
+      overflow: hidden;
+    }
+
+    .thumbnail img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    dialog {
+      box-sizing: border-box;
+      width: min(94vw, 900px);
+      border: 0;
+      border-radius: 12px;
+      background: #16201d;
+      color: white;
+      text-align: center;
+    }
+
+    dialog::backdrop { background: #000c; }
+
+    #gallery-photo {
+      display: block;
+      width: 100%;
+      height: min(62vh, 550px);
+      object-fit: contain;
+      margin: 12px 0;
+    }
+  </style>
+</head>
+<body>
+  <section class="carousel" aria-label="Горные фотографии">
+    <img id="left-photo" class="slide" alt="">
+
+    <div class="centre">
+      <img id="centre-photo" class="slide" alt="">
+      <button id="open-gallery" class="thumbnail" aria-label="Открыть фотогалерею">
+        <img id="thumbnail-photo" alt="">
+      </button>
+    </div>
+
+    <img id="right-photo" class="slide" alt="">
+    <button id="previous" class="arrow previous" aria-label="Предыдущее фото">❮</button>
+    <button id="next" class="arrow next" aria-label="Следующее фото">❯</button>
+  </section>
+
+  <dialog id="gallery" aria-label="Фотогалерея">
+    <form method="dialog">
+      <button>Закрыть ×</button>
+    </form>
+    <img id="gallery-photo" alt="">
+    <button id="gallery-previous" aria-label="Предыдущее фото">❮</button>
+    <span id="counter" aria-live="polite"></span>
+    <button id="gallery-next" aria-label="Следующее фото">❯</button>
+  </dialog>
+
+  <script>
+    // Впиши сюда имена своих файлов и краткие описания.
+    const photos = [
+       { src: "images/cows.png", alt: "Коровы" },
+        { src: "images/sunset.jpg", alt: "Закат" },
+  { src: "images/girl.png", alt: "Девушка" },
+ 
+    ];
+
+    const byId = (id) => document.getElementById(id);
+    const gallery = byId("gallery");
+
+    let centreIndex = 0;
+    let galleryIndex = 0;
+
+    function wrap(index) {
+      return (index + photos.length) % photos.length;
+    }
+
+    function showPhoto(id, index) {
+      const photo = photos[wrap(index)];
+      const img = byId(id);
+      img.src = photo.src;
+      img.alt = id === "thumbnail-photo" ? "" : photo.alt;
+    }
+
+    function renderCarousel() {
+      showPhoto("left-photo", centreIndex - 1);
+      showPhoto("centre-photo", centreIndex);
+      showPhoto("right-photo", centreIndex + 1);
+      showPhoto("thumbnail-photo", centreIndex);
+    }
+
+    function renderGallery() {
+      showPhoto("gallery-photo", galleryIndex);
+      byId("counter").textContent = `${galleryIndex + 1} / ${photos.length}`;
+    }
+
+    function moveCarousel(step) {
+      centreIndex = wrap(centreIndex + step);
+      renderCarousel();
+    }
+
+    function moveGallery(step) {
+      galleryIndex = wrap(galleryIndex + step);
+      renderGallery();
+    }
+
+    byId("previous").onclick = () => moveCarousel(-1);
+    byId("next").onclick = () => moveCarousel(1);
+    byId("gallery-previous").onclick = () => moveGallery(-1);
+    byId("gallery-next").onclick = () => moveGallery(1);
+
+    byId("open-gallery").onclick = () => {
+      galleryIndex = centreIndex;
+      renderGallery();
+      gallery.showModal();
+    };
+
+    renderCarousel();
+  </script>
+</body>
+</html>

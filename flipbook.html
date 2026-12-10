@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Travel Flipbook | Almaty Mountain Escapes</title>
+  <link rel="stylesheet" href="css/flipbook.css">
+</head>
+
+ 
+<body>
+  <main>
+    <h1>Travel Flipbook</h1>
+
+    <div class="book" id="book">
+      <div class="page" id="left"></div>
+      <div class="page" id="right"></div>
+    </div>
+
+    <nav aria-label="Flipbook controls">
+      <button id="previous" type="button">Previous</button>
+      <span id="counter" aria-live="polite"></span>
+      <button id="next" type="button">Next</button>
+    </nav>
+
+    <!-- Позже заменa цифр внутри <template> своим содержимым. -->
+ <div id="pages" hidden>
+<template>
+  <article class="visitor-story">
+   <div class="story-heading">
+  <div>
+    <h2>Short visitor story</h2>
+    <p>By Enn Wilson</p>
+    <p class="story-subtitle">A beautiful Big Almaty Lake</p>
+  </div>
+
+  <img class="story-avatar" src="images/enn.jpg" alt="Enn Wilson">
+</div>
+    <p>Big Almaty Lake was a highlight of my trip to Kazakhstan. At 2,511 metres above sea level, the air felt crisp and the water was bright turquoise against the mountains.</p>
+
+    <p>While exploring the surrounding mountains, we also came across natural mineral springs with cold, fresh drinking water 💧 and even natural hot springs ♨️. We learned that locals visit the hot springs to relax and for their traditional healing benefits. It was one of my favourite days in Almaty.</p>
+
+ <div class="story-photos">
+  <figure>
+    <img src="images/bao.jpg" alt="Big Almaty Lake">
+  </figure>
+  <figure>
+    <img src="images/bao1.jpg" alt="Natural springs in the mountains">
+  </figure>
+</div>
+  </article>
+</template>
+  <template>2</template>
+  <template>3</template>
+  <template>4</template>
+  <template>5</template>
+  <template>6</template>
+</div>
+  </main>
+
+  <script>
+    if (new URLSearchParams(location.search).get("view") === "reader") {
+  document.body.classList.add("reader-view");
+}
+    const pages = [...document.querySelectorAll("#pages template")];
+    const book = document.querySelector("#book");
+    const left = document.querySelector("#left");
+    const right = document.querySelector("#right");
+    const previous = document.querySelector("#previous");
+    const next = document.querySelector("#next");
+    const counter = document.querySelector("#counter");
+    const mobile = window.matchMedia("(max-width: 600px)");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    let currentPage = 0;
+    let turning = false;
+
+    function fillPage(container, index) {
+      container.replaceChildren();
+      if (pages[index]) {
+        container.append(pages[index].content.cloneNode(true));
+      }
+    }
+
+    function render() {
+      const step = mobile.matches ? 1 : 2;
+      fillPage(left, currentPage);
+      fillPage(right, mobile.matches ? -1 : currentPage + 1);
+      counter.textContent =
+        `${Math.floor(currentPage / step) + 1} / ${Math.ceil(pages.length / step)}`;
+      previous.disabled = currentPage === 0;
+      next.disabled = currentPage + step >= pages.length;
+    }
+
+    async function turn(direction) {
+      const singlePage = mobile.matches;
+      const step = singlePage ? 1 : 2;
+      const target = currentPage + direction * step;
+
+      if (turning || target < 0 || target >= pages.length) return;
+
+      if (reducedMotion.matches) {
+        currentPage = target;
+        render();
+        return;
+      }
+
+      turning = true;
+      const forward = direction === 1;
+      const leaf = document.createElement("div");
+      leaf.className = forward ? "leaf" : "leaf backward";
+      leaf.setAttribute("aria-hidden", "true");
+      leaf.inert = true;
+
+      const front = document.createElement("div");
+      const back = document.createElement("div");
+      front.className = "page";
+      back.className = "page back";
+
+      fillPage(front, currentPage + (forward && !singlePage ? 1 : 0));
+      if (!singlePage) fillPage(back, target + (forward ? 0 : 1));
+
+      leaf.append(front, back);
+      book.append(leaf);
+
+      if (singlePage) {
+        fillPage(left, target);
+      } else if (forward) {
+        fillPage(right, target + 1);
+      } else {
+        fillPage(left, target);
+      }
+
+      const angle = singlePage ? 90 : 180;
+      await leaf.animate(
+        [{ transform: "rotateY(0deg)" }, { transform: `rotateY(${-direction * angle}deg)` }],
+        { duration: 650, easing: "ease-in-out", fill: "forwards" }
+      ).finished;
+
+      leaf.remove();
+      currentPage = mobile.matches ? target : target - target % 2;
+      turning = false;
+      render();
+    }
+
+    previous.addEventListener("click", () => turn(-1));
+    next.addEventListener("click", () => turn(1));
+
+    mobile.addEventListener("change", () => {
+      if (turning) return;
+      if (!mobile.matches) currentPage -= currentPage % 2;
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>

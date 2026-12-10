@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Talgar — Google Map Test</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 1rem; }
+    #map { height: 420px; }
+  </style>
+</head>
+<body>
+  <h1>Build Your Mountain Day</h1>
+  <div id="map" aria-label="Map of Esik"></div>
+
+  <script>
+    window.initMap = function () {
+      new google.maps.Map(document.getElementById("map"), {
+        center: { lat: 43.355, lng: 77.46 },
+        zoom: 14
+      });
+    };
+  </script>
+  <script asynca
+    src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY&amp;callback=initMap&amp;loading=async&amp;language=en&amp;region=KZ">
+  </script>
+</body>
+</html>

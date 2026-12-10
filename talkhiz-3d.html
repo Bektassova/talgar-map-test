@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Talkhiz Gates in 3D</title>
+  <style>
+    body {
+      margin: 24px;
+      font: 16px system-ui, sans-serif;
+      text-align: center;
+      color: #26382f;
+      background: #f3f5ee;
+    }
+    .view {
+      height: 280px;
+      display: grid;
+      place-items: center;
+      perspective: 700px;
+    }
+    #gate, .block { transform-style: preserve-3d; }
+    #gate {
+      position: relative;
+      width: 276px;
+      height: 100px;
+      transform: rotateX(-12deg) rotateY(var(--angle, -25deg));
+      transition: transform .3s ease;
+    }
+    .block { position: absolute; bottom: 0; }
+    .face {
+      position: absolute;
+      box-sizing: border-box;
+      border: 1px solid #906635;
+      backface-visibility: hidden;
+    }
+    .front, .back { inset: 0; background: #dbb578; }
+    .front { transform: translateZ(20px); }
+    .back { transform: rotateY(180deg) translateZ(20px); }
+    .left, .right {
+      top: 0;
+      left: calc(50% - 20px);
+      width: 40px;
+      height: 100%;
+      background: #bb9054;
+    }
+    .left { transform: rotateY(-90deg) translateZ(var(--half)); }
+    .right { transform: rotateY(90deg) translateZ(var(--half)); }
+    .roof {
+      top: calc(50% - 20px);
+      width: 100%;
+      height: 40px;
+      background: #a67b47;
+      transform: rotateX(90deg) translateZ(var(--height-half));
+    }
+    .door {
+      position: absolute;
+      inset: 22% 17% 0;
+      border: 3px solid #a1703e;
+      border-radius: 48% 48% 0 0;
+      background: repeating-linear-gradient(90deg, #794e29 0 5px, #986538 5px 9px);
+    }
+    .windows {
+      position: absolute;
+      inset: 48% 12% auto;
+      display: flex;
+      justify-content: space-between;
+    }
+    .windows i {
+      width: 8px;
+      height: 22px;
+      border-radius: 50% 50% 0 0;
+      background: #64462c;
+    }
+    button { font: inherit; padding: 8px 12px; margin: 4px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h1>Ancient Talgar · Talkhiz Gates</h1>
+  <p>Illustrative 3D model</p>
+
+  <div class="view" aria-hidden="true"><div id="gate"></div></div>
+
+  <button type="button" id="left">Rotate left</button>
+  <button type="button" id="reset">Reset view</button>
+  <button type="button" id="right">Rotate right</button>
+
+  <script>
+    const gate = document.querySelector("#gate");
+    const sections = [
+      { left: 0, width: 104, height: 100 },
+      { left: 104, width: 68, height: 88, door: true },
+      { left: 172, width: 104, height: 100 }
+    ];
+
+    for (const section of sections) {
+      const block = document.createElement("div");
+      block.className = "block";
+      block.style.left = section.left + "px";
+      block.style.width = section.width + "px";
+      block.style.height = section.height + "px";
+      block.style.setProperty("--half", section.width / 2 + "px");
+      block.style.setProperty("--height-half", section.height / 2 + "px");
+
+      for (const side of ["front", "back", "left", "right", "roof"]) {
+        const face = document.createElement("div");
+        face.className = "face " + side;
+        if (side === "front") {
+          face.innerHTML = section.door
+            ? '<span class="door"></span>'
+            : '<span class="windows"><i></i><i></i><i></i><i></i></span>';
+        }
+        block.append(face);
+      }
+
+      gate.append(block);
+    }
+
+    let angle = -25;
+    function rotate(value) {
+      angle = value;
+      gate.style.setProperty("--angle", angle + "deg");
+    }
+
+    document.querySelector("#left").onclick = () => rotate(angle - 25);
+    document.querySelector("#right").onclick = () => rotate(angle + 25);
+    document.querySelector("#reset").onclick = () => rotate(-25);
+  </script>
+</body>
+</html>

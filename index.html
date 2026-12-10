@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Build Your Mountain Day</title>
+  <link rel="stylesheet"
+        href="https://unpkg.com/maplibre-gl@6.3.0/dist/maplibre-gl.css">
+        <link rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inria+Serif:wght@700&display=swap">
+      <link rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inika:wght@700&display=swap">
+      <link rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&display=swap">
+      <link rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@600&display=swap">
+
+<link rel="stylesheet" href="css/style.css">
+ 
+</head>
+
+<body>
+  !-- ---------- Hero Section---------- --
+  <section class="home-hero" aria-labelledby="home-title">
+  <video autoplay muted loop playsinline 
+         aria-label="Almaty mountain landscape">
+    <source src="videos/videohome.mp4" type="video/mp4">
+  </video>
+  <header class="site-header" id="site-header">
+  <div class="site-brand">
+    <a class="site-logo" href="#home-title">
+      <img src="images/logotransper.png" alt="Almaty Mountain Escapes">
+    </a>
+
+    <div class="site-phones">
+      <span class="phone-icon" aria-hidden="true">☎</span>
+      <div>
+        <a href="tel:+7">+7 7074703795</a>
+        <a href="tel:+356">+356 79067145</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="site-navigation">
+    <nav class="site-menu" aria-label="Main navigation">
+      <a href="#home-title">Home</a>
+      <a href="#seasons-title">Explore</a>
+      <a href="accommodation.html">Accommodation</a>
+      <a href="#mountain-day">Map &amp; My Day</a>
+      <a href="services.html">Services</a>
+      <a href="contact.html">Contact Us</a>
+
+      <details class="site-language">
+        <summary aria-label="Languages">EN</summary>
+        <span>English</span>
+      </details>
+      <div class="site-search" role="search" aria-label="Site search">
+  <span class="search-icon" aria-hidden="true"></span>
+  <input type="search" id="site-search-query"
+         placeholder="Search" aria-label="Search the website">
+</div>
+    </nav>
+
+ 
+  </div>
+</header>
+  <div class="hero-title-group">
+  <h1 id="home-title">Almaty Mountain Escapes</h1>
+  <p class="hero-country">Kazakhstan</p>
+</div>
+</section>
+<!-- ---------- Flipbook---------- -->
+<!-- ---------- Flipbook ---------- -->
+<section class="home-flipbook" aria-labelledby="flipbook-title">
+  <h2 id="flipbook-title">Flipbook</h2>
+
+</section>
+
+<dialog class="flipbook-dialog" id="flipbook-dialog"
+        aria-label="Travel Flipbook">
+  <form method="dialog" class="flipbook-close">
+    <button type="submit" aria-label="Close Travel Flipbook" autofocus>×</button>
+  </form>
+
+ <iframe src="flipbook.html?view=reader" title="Travel Flipbook reader"></iframe>
+</dialog>
+<!-- ---------- Explore by Season ---------- -->
+<section class="home-seasons" aria-labelledby="seasons-title">
+  <h2 id="seasons-title">Explore by Season</h2>
+
+  <div class="season-grid">
+    <figure>
+      <img src="images/spring.png" alt="" width="170" height="170">
+      <figcaption>Spring</figcaption>
+    </figure>
+
+    <figure>
+      <img src="images/summeract.jpeg" alt="" width="170" height="170">
+      <figcaption>Summer</figcaption>
+    </figure>
+
+    <figure>
+      <img src="images/autn.png" alt="" width="170" height="170">
+      <figcaption>Autumn</figcaption>
+    </figure>
+
+    <figure>
+      <img src="images/winter.jpg" alt="" width="170" height="170">
+      <figcaption>Winter</figcaption>
+    </figure>
+  </div>
+</section>
+<!-- ---------- Ready-Made Tours--------- -->
+<section class="ready-tours" aria-labelledby="tours-title">
+  <h2 id="tours-title">Ready-Made Tours</h2>
+
+  <div class="tour-grid">
+    <article class="tour-card">
+      <img src="images/kaindi.jpg" alt="" loading="lazy">
+      <h3>Kaindy Lake</h3>
+    </article>
+
+    <article class="tour-card">
+      <img src="images/turgenwaterfall.webp" alt="" loading="lazy">
+      <h3>Turgen Gorge Waterfalls</h3>
+    </article>
+
+    <article class="tour-card">
+      <img src="images/kolsay .webp" alt="" loading="lazy">
+      <h3>Kolsai Lake</h3>
+    </article>
+
+    <article class="tour-card">
+      <img src="images/charyn.jpg" alt="" loading="lazy">
+      <h3>Charyn Canyon</h3>
+    </article>
+
+    <article class="tour-card">
+      <img src="images/citytoor.jpg" alt="" loading="lazy">
+      <h3>City Tour</h3>
+    </article>
+
+    <article class="tour-card">
+      <img src="images/bigalmlake.webp" alt="" loading="lazy">
+      <h3>Big Almaty Lake</h3>
+    </article>
+
+    <article class="tour-card">
+      <img src="images/altinemel.webp" alt="" loading="lazy">
+      <h3>Altyn-Emel</h3>
+    </article>
+  </div>
+</section>
+<!-- ---------- Mountain Day Planner---------- -->
+<div class="planner-shell">
+  <header>
+    <h2 id="mountain-day">Build Your Mountain Day</h2>
+    <p>Explore Almaty &amp; Zhetysu</p>
+  </header>
+
+  <section aria-label="Find places">
+    <label for="search">Search towns and attractions</label>
+    <input id="search" type="search" autocomplete="off"
+           placeholder="Try Golden Man, Esik or Bayern">
+    <div id="results" aria-live="polite"></div>
+    <div id="categories" class="toolbar" role="group"
+         aria-label="Place categories"></div>
+    <div id="styles" class="toolbar" role="group"
+         aria-label="Map styles"></div>
+  </section>
+
+  <main class="planner">
+    <div id="map" aria-label="Map of Almaty and Zhetysu"></div>
+    <aside>
+      <h2>My Day</h2>
+      <p id="empty-plan">Choose a place on the map to start your day.</p>
+      <ol id="my-day" aria-live="polite"></ol>
+    </aside>
+  </main>
+
+  <p><small>Place data ©
+    <a href="https://www.openstreetmap.org/copyright">
+      OpenStreetMap contributors
+    </a>.
+  </small></p>
+
+  <script type="module">
+    import { Map, Marker, NavigationControl, Popup }
+      from "https://unpkg.com/maplibre-gl@6.3.0/dist/maplibre-gl.mjs";
+
+    const map = new Map({
+      container: "map",
+      style: "https://tiles.openfreemap.org/styles/positron",
+      bounds: [[75.8, 42.8], [79.5, 45.3]],
+      fitBoundsOptions: { padding: 30 }
+    });
+
+    map.addControl(new NavigationControl(), "top-right");
+
+    const categories = {
+      culture: {
+        label: "Culture & History", color: "#2759aa",
+        icon: "M2 8l10-5 10 5M4 10h16M6 10v8m6-8v8m6-8v8M3 20h18"
+      },
+      food: {
+        label: "Food & Drink", color: "#a44728",
+        icon: "M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5Zm13 1h2a2 2 0 1 1 0 4h-2M3 21h16"
+      },
+      stay: {
+        label: "Stays", color: "#68488a",
+        icon: "M3 19V7m18 12v-7H3m3 0V9h4v3m0-2h8a3 3 0 0 1 3 3M3 16h18"
+      },
+      nature: {
+        label: "Nature", color: "#266e4d",
+        icon: "m2 19 7-11 4 6 3-4 6 9Z"
+      },
+      activity: {
+        label: "Activities", color: "#936014",
+        icon: "m13 2-8 11h6l-1 9 9-12h-6Z"
+      }
+    };
+
+    const places = [
+      ["Lake Esik", "nature", 77.4841268, 43.2527937, "Есік көлі Issyk"],
+      ["Issyk Museum-Reserve", "culture", 77.3959952, 43.3910766,
+        "Golden Man Altyn Adam Алтын Адам Есік музей-қорығы"],
+      ["Kerei and Zhanibek Monument", "culture", 77.4650487, 43.3539573,
+        "Керей Жанибек"],
+      ["Annushka", "food", 77.4654686, 43.3531914, "Аннушка"],
+      ["Bayern Restaurant", "food", 77.2424875, 43.3025959,
+        "Ресторан Bayern", "82, улица Бекбаева-Крутенко, Талгар"],
+      ["Nurlan", "food", 77.2467733, 43.3187231, "Нұрлан"],
+      ["Ak Bulak Hotel", "stay", 77.3658332, 43.2696852, "Ак Булак Акбулак"],
+      ["Swimming Pool", "activity", 77.3666024, 43.2700301, "Бассейн"],
+      ["BIG Family", "food", 77.2288451, 43.3091882, "", "улица Бокина"],
+      ["Archaeology and Local History Museum", "culture",
+        77.4505299, 43.3680479, "Археолого-Краеведческий музей", "Мечников көшесі"],
+      ["Alibaba", "food", 77.4655578, 43.3536255, "Алибаба"],
+      ["Esik Café", "food", 77.4610338, 43.3485498, "Есик Issyk"],
+      ["Nature Museum", "culture", 77.2186813, 43.2846474, "Музей природы"],
+      ["Esik Kurgan Field", "culture", 77.3966647, 43.3915583,
+        "Есік қорған кен орны"],
+      ["Arch", "culture", 77.3917617, 43.3949655, "Арка"],
+      ["Ancient Talgar", "culture", 77.2214392, 43.2784104, "Ежелгі Талғар"],
+      ["Terrasa", "food", 77.2069656, 43.2687576, ""],
+      ["ForelKZ", "food", 77.4990213, 43.3008974, ""],
+      ["Birge Tour Almaty", "activity", 77.3736555, 43.3032821,
+        "horse riding конная прогулка"],
+      ["aktemir_horse", "activity", 77.3722505, 43.3022707,
+        "horse riding конная прогулка"],
+      ["Grand Avenue", "food", 77.2379272, 43.3028711, ""],
+      ["Shygys", "food", 77.4660379, 43.3537603, "Шыгыс"],
+      ["Degirmen", "food", 77.4637091, 43.3529139, ""],
+      ["Kazoku", "culture", 77.206468, 43.3057584, ""],
+      ["U Mikhalycha", "stay", 77.3820253, 43.2965026, "У Михалыча"],
+      ["Zhambyl Zhabayev Memorial", "culture", 77.4446306, 43.3703961,
+        "Ж. Жабаеву"],
+      ["Non solo pizza", "food", 77.2832114, 43.3188209, ""]
+    ].map(([name, category, longitude, latitude, aliases, address]) => ({
+      name, category, coordinates: [longitude, latitude], aliases, address
+    }));
+
+    const towns = [
+      { name: "Esik", coordinates: [77.46, 43.355], aliases: "Issyk Yesik Есік Есик Иссык" },
+      { name: "Talgar", coordinates: [77.24, 43.30], aliases: "Талгар Талғар" },
+      { name: "Almaty", coordinates: [76.94, 43.24], aliases: "Алматы" },
+      { name: "Taldykorgan", coordinates: [78.37, 45.02], aliases: "Талдыкорган Талдықорған" }
+    ];
+
+    const myDay = document.querySelector("#my-day");
+    const emptyPlan = document.querySelector("#empty-plan");
+    const selected = new Set();
+
+    function button(label, onClick) {
+      const element = document.createElement("button");
+      element.type = "button";
+      element.textContent = label;
+      element.addEventListener("click", onClick);
+      return element;
+    }
+
+    function selectButton(group, active) {
+      for (const option of group.querySelectorAll("button")) {
+        option.setAttribute("aria-pressed", String(option === active));
+      }
+    }
+
+    function renderPlan() {
+      emptyPlan.hidden = selected.size > 0;
+      myDay.replaceChildren();
+
+      for (const place of places) {
+        const added = selected.has(place);
+        place.addButton.disabled = added;
+        place.addButton.textContent = added ? "Added to My Day" : "Add to My Day";
+      }
+
+      for (const place of selected) {
+        const row = document.createElement("li");
+        row.textContent = place.name;
+        const remove = button("Remove", () => {
+          selected.delete(place);
+          renderPlan();
+        });
+        remove.setAttribute("aria-label", "Remove " + place.name);
+        row.append(remove);
+        myDay.append(row);
+      }
+    }
+
+    for (const place of places) {
+      const kind = categories[place.category];
+      const icon = button("", () => {});
+      icon.className = "place-marker";
+      icon.style.setProperty("--pin-color", kind.color);
+      icon.title = place.name;
+      icon.setAttribute("aria-label", place.name);
+      icon.innerHTML =
+        '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" ' +
+        'stroke="currentColor" stroke-width="2" stroke-linecap="round" ' +
+        'stroke-linejoin="round"><path d="' + kind.icon + '"/></svg>';
+
+      const card = document.createElement("div");
+      const title = document.createElement("h3");
+      title.textContent = place.name;
+      const details = document.createElement("p");
+      details.textContent = [kind.label, place.address].filter(Boolean).join(" · ");
+
+      place.addButton = button("Add to My Day", () => {
+        selected.add(place);
+        renderPlan();
+      });
+      place.addButton.className = "add-stop";
+      card.append(title, details, place.addButton);
+      if (place.name === "Ancient Talgar") {
+  const link = document.createElement("a");
+  link.href = "./talkhiz-3d.html";
+  link.target = "_blank";
+  link.rel = "noopener";
+  link.textContent = "View Talkhiz gates in 3D";
+
+  const row = document.createElement("p");
+  row.append(link);
+  card.append(row);
+}
+
+      place.popup = new Popup({ offset: 18 }).setDOMContent(card);
+      place.marker = new Marker({ element: icon })
+        .setLngLat(place.coordinates)
+        .setPopup(place.popup)
+        .addTo(map);
+    }
+
+    const categoryBar = document.querySelector("#categories");
+    let activeCategory = "all";
+
+    function setCategory(category, activeButton) {
+      activeCategory = category;
+      selectButton(categoryBar, activeButton);
+      for (const place of places) {
+        const visible = category === "all" || category === place.category;
+        place.marker.getElement().style.display = visible ? "" : "none";
+        if (!visible) place.popup.remove();
+      }
+    }
+
+    const allPlaces = button("All places", () => setCategory("all", allPlaces));
+    allPlaces.setAttribute("aria-pressed", "true");
+    categoryBar.append(allPlaces);
+
+    for (const [category, kind] of Object.entries(categories)) {
+      const option = button(kind.label, () => setCategory(category, option));
+      option.setAttribute("aria-pressed", "false");
+      categoryBar.append(option);
+    }
+
+    const search = document.querySelector("#search");
+    const results = document.querySelector("#results");
+
+    function normalise(text) {
+      return text.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").trim();
+    }
+
+    search.addEventListener("input", () => {
+      const query = normalise(search.value);
+      results.replaceChildren();
+      if (!query) return;
+
+      const matches = [...towns, ...places].filter(place => {
+        const text = normalise([place.name, place.aliases, place.address]
+          .filter(Boolean).join(" "));
+        return query.split(/\s+/).every(word => text.includes(word));
+      });
+
+      for (const place of matches) {
+        results.append(button(place.name + (place.category ? "" : " · Town"), () => {
+          search.value = place.name;
+          results.replaceChildren();
+
+          if (place.category && activeCategory !== "all" &&
+              activeCategory !== place.category) {
+            setCategory("all", allPlaces);
+          }
+
+          map.flyTo({ center: place.coordinates, zoom: place.category ? 15 : 12 });
+          if (place.popup && !place.popup.isOpen()) place.marker.togglePopup();
+        }));
+      }
+
+      if (matches.length === 0) results.textContent = "No places found.";
+    });
+
+    search.addEventListener("keydown", event => {
+      if (event.key === "Enter") results.querySelector("button")?.click();
+      if (event.key === "Escape") results.replaceChildren();
+    });
+
+    const styleBar = document.querySelector("#styles");
+    const styles = [
+      ["Positron", "positron", 0],
+      ["Bright", "bright", 0],
+      ["Liberty", "liberty", 0],
+      ["Dark", "dark", 0],
+      ["Fiord", "fiord", 0],
+      ["3D", "liberty", 55]
+    ];
+
+    let currentStyle = "positron";
+
+    for (const [label, style, pitch] of styles) {
+      const option = button(label, () => {
+        if (currentStyle !== style) {
+          map.setStyle("https://tiles.openfreemap.org/styles/" + style);
+          currentStyle = style;
+        }
+        map.easeTo({ pitch, duration: 450 });
+        selectButton(styleBar, option);
+      });
+      styleBar.append(option);
+    }
+
+    styleBar.querySelectorAll("button")[1].click();
+  </script>
+
+<!-- ---------- Flipbook---------- -->
+  <section class="home-flipbook" aria-labelledby="flipbook-title">
+  <iframe class="home-flipbook-preview"
+          src="flipbook.html"
+          title="Interactive Travel Flipbook"
+          loading="lazy"></iframe>
+
+  <div class="home-flipbook-copy">
+    <h2 id="flipbook-title">Travel Flipbook</h2>
+    <p>Discover the Almaty region through the eyes of other travellers.</p>
+   <a id="open-flipbook" href="flipbook.html">Open the Travel Flipbook</a>
+  </div>
+</section>
+ <!-- ---------- Travel Flipbook — Open and Close Reader------------->
+<script>
+  const flipbookLink = document.querySelector("#open-flipbook");
+  const flipbookDialog = document.querySelector("#flipbook-dialog");
+  const readerFrame = flipbookDialog.querySelector("iframe");
+
+  flipbookLink.addEventListener("click", (event) => {
+    event.preventDefault();
+    flipbookDialog.showModal();
+  });
+
+  readerFrame.addEventListener("load", () => {
+    readerFrame.contentDocument?.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && flipbookDialog.open) {
+        flipbookDialog.close();
+      }
+    });
+  });
+
+  flipbookDialog.addEventListener("close", () => flipbookLink.focus());
+</script>
+
+</body>
+</html>

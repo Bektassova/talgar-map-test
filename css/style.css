@@ -1,0 +1,501 @@
+ * { box-sizing: border-box; }
+
+    body {
+      max-width: 1400px;
+      margin: auto;
+      padding: 24px;
+      font-family: system-ui, sans-serif;
+      color: #20352d;
+      background: #f5f7f2;
+    }
+
+    h1, h2, h3 { margin-top: 0; }
+
+    .planner {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 280px;
+      gap: 20px;
+    }
+
+    #map {
+      min-height: 540px;
+      border: 1px solid #d8e2d9;
+      border-radius: 16px;
+    }
+
+    aside {
+      padding: 20px;
+      border-radius: 16px;
+      background: white;
+    }
+
+    label { display: block; margin-bottom: 6px; font-weight: 600; }
+
+    input, button { font: inherit; }
+
+    input {
+      width: min(100%, 420px);
+      padding: 10px;
+      border: 1px solid #829389;
+      border-radius: 8px;
+    }
+
+    button {
+      padding: 6px 10px;
+      border: 1px solid #a7b5aa;
+      border-radius: 8px;
+      background: white;
+      color: #20352d;
+      cursor: pointer;
+    }
+
+    button[aria-pressed="true"], .add-stop {
+      background: #244638;
+      color: white;
+    }
+
+    button:disabled { opacity: .65; cursor: default; }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    #results {
+      display: grid;
+      gap: 5px;
+      width: min(100%, 420px);
+      max-height: 220px;
+      overflow: auto;
+    }
+
+    #results button { text-align: left; }
+
+    .place-marker {
+      display: grid;
+      place-items: center;
+      width: 26px;
+      height: 26px;
+      padding: 3px;
+      border: 2px solid white;
+      border-radius: 50%;
+      background: var(--pin-color);
+      color: white;
+      box-shadow: 0 1px 5px #0006;
+    }
+
+    .place-marker svg { width: 16px; height: 16px; }
+    .maplibregl-popup-content h3 { margin-bottom: 6px; }
+    #my-day li { margin-bottom: 10px; }
+    #my-day button { margin-left: 6px; font-size: .8rem; }
+
+    @media (max-width: 720px) {
+      body { padding: 16px; }
+      .planner { grid-template-columns: 1fr; }
+      #map { min-height: 420px; }
+    }
+    /* Hero video ---------- Hero Section---------- */
+.home-hero {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100vw;
+  min-height: 100vh;
+  min-height: 100svh;
+  margin: 0 0 0 calc(50% - 50vw);
+  overflow: hidden;
+  background: #263d49;
+}
+
+html {
+  overflow-x: clip;
+}
+
+.home-hero video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.home-hero h1 {
+  position: relative;
+  margin: 0;
+  padding: 24px;
+  color: white;
+  font: 700 clamp(2.6rem, 7vw, 6rem) / 1 "Playfair Display", Georgia, serif;
+  text-align: center;
+  text-shadow: 0 2px 18px #000;
+  pointer-events: none;
+}
+.hero-title-group {
+  position: relative;
+  text-align: center;
+  transform: translateY(-12px);
+  pointer-events: none;
+}
+
+.hero-country {
+  margin: 8px 0 0;
+  color: white;
+  font: 600 1.8rem "Cormorant Garamond",serif;
+  text-shadow: 0 2px 8px #000;
+}
+
+/* Explore by Season */
+.home-seasons {
+  width: 100vw;
+  margin: 0 0 0 calc(50% - 50vw);
+  padding: 32px 16px 48px;
+  text-align: center;
+}
+
+.home-seasons .season-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(12px, 2.5vw, 40px);
+}
+
+.home-seasons h2,.ready-tours h2  {
+  font-family: "Inria Serif", Georgia, serif;
+  font-weight: 700;
+}
+
+.home-seasons figure {
+  margin: 0;
+}
+
+
+.home-seasons .season-grid img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.65;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+
+
+.home-seasons figcaption {
+  margin-top: 12px;
+   font-family: "Inter", sans-serif;
+  font-weight: 600;
+}
+
+@media (max-width: 600px) {
+  .home-seasons .season-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+/* ---------- Hero Section---------- */
+.home-hero:first-child {
+  margin-top: -24px;
+}
+
+@media (max-width: 720px) {
+  .home-hero:first-child {
+    margin-top: -16px;
+  }
+}
+.site-header {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 20;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 12px 32px;
+  padding: 12px clamp(16px, 3vw, 48px);
+  color: #000;
+  font: 700 1rem Inika, Georgia, serif;
+}
+
+.site-header.is-scrolled {
+  background: #f5f7f2;
+  box-shadow: 0 2px 10px #0002;
+}
+
+.site-header a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.site-header a:hover {
+  text-decoration: underline;
+}
+
+.site-logo img {
+  display: block;
+  width: 110px;
+  height: auto;
+  transform: translateY(-33px);
+}
+
+/* Чёрный силуэт того же прозрачного логотипа. */
+.site-logo img {
+  filter: brightness(0);
+}
+
+.site-phones {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+  font-size: 0.85rem;
+   transform: translateY(-64px);
+}
+
+.site-phones a {
+  display: block;
+  white-space: nowrap;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 700;
+}
+
+.phone-icon {
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.site-navigation {
+  min-width: 0;
+}
+
+.site-menu {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: clamp(8px, 1.2vw, 20px);
+  font-family: "Playfair Display", Georgia, serif;
+font-weight: 700;
+}
+
+.site-language {
+  position: relative;
+  margin-inline-start: 6px;
+}
+
+.site-language summary {
+  cursor: pointer;
+}
+
+.site-language span {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  padding: 6px 10px;
+  background: #f5f7f2;
+}
+
+.site-search {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 9px;
+  border: 1px solid #0006;
+  border-radius: 6px;
+  background: #fffc;
+  margin-inline-start: 6px;
+}
+
+.site-search input {
+  width: 110px;
+  padding: 3px 0;
+  border: 0;
+  background: transparent;
+  color: #000;
+  font: inherit;
+}
+
+.search-icon {
+  position: relative;
+  width: 12px;
+  height: 12px;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+}
+
+.search-icon::after {
+  position: absolute;
+  right: -5px;
+  bottom: -3px;
+  width: 6px;
+  height: 2px;
+  background: currentColor;
+  content: "";
+  transform: rotate(45deg);
+}
+
+#seasons-title,
+#mountain-day,
+#search {
+  scroll-margin-top: 160px;
+}
+
+#home-title {
+  scroll-margin-top: 100vh;
+}
+
+@media (max-width: 720px) 
+  .site-header {
+    gap: 10px;
+    font-size: 0.875rem;
+  }
+
+  .site-logo img {
+    width: 76px;
+  }
+
+.site-menu > a {
+  white-space: nowrap;
+}
+@media (max-width: 1050px) {
+  .site-menu {
+    flex-wrap: wrap;
+  }
+}/* ---------- Ready-Made Tours---------- */
+.ready-tours {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  padding: 0 clamp(16px, 3vw, 40px) 48px;
+}
+
+.ready-tours h2 {
+  margin: 0 0 28px;
+  text-align: center;
+  font-family: "Inria Serif", Georgia, serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+
+}
+
+.tour-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: clamp(8px, 1vw, 16px);
+}
+
+.tour-card {
+  position: relative;
+ 
+  text-align: center;
+}
+
+.tour-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+   aspect-ratio: 3 / 4.70;
+  border-radius: 50% 50% 0 0 / 15.5% 15.5% 0 0;
+}
+
+.tour-card h3 {
+  margin: 12px 0 0;
+  color: inherit;
+  font-size: clamp(0.85rem, 1.15vw, 1.15rem);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 760px) {
+  .tour-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .tour-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+/* ---------- Flipbook---------- */
+.home-flipbook {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  align-items: center;
+  gap: clamp(24px, 5vw, 72px);
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 48px 24px;
+}
+
+.home-flipbook-preview {
+  display: block;
+  width: 100%;
+  height: 620px;
+  border: 0;
+  border-radius: 12px;
+}
+
+.home-flipbook-copy h2 {
+  margin: 0 0 16px;
+  font: 700 1.5rem "Inria Serif", Georgia, serif;
+}
+
+@media (max-width: 720px) {
+  .home-flipbook {
+    grid-template-columns: 1fr;
+  }
+
+  .home-flipbook-copy {
+    grid-row: 1;
+  }
+
+  .home-flipbook-preview {
+    height: 450px;
+  }
+}
+.flipbook-dialog {
+  width: min(96vw, 1500px);
+  height: 94dvh;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 12px;
+  background: #f5f0e7;
+}
+
+.flipbook-dialog::backdrop {
+  background: rgb(25 33 30 / 65%);
+}
+
+.flipbook-dialog iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.flipbook-close {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  z-index: 1;
+  margin: 0;
+}
+
+.flipbook-close button {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid #d5cbbb;
+  border-radius: 50%;
+  background: #fffaf1;
+  color: #32271f;
+  font: 24px / 1 system-ui, sans-serif;
+  cursor: pointer;
+}
+
+body:has(.flipbook-dialog[open]) {
+  overflow: hidden;
+}
