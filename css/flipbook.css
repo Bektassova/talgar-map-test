@@ -26,17 +26,16 @@
       place-items: center;
       padding: 16px;
       overflow: auto;
-      background: #f5ecd9;
+      	background: #fdfdfd;
       color: #32271f;
       font: 2rem Georgia, serif;
     }
 
     #left {
-      background: linear-gradient(to left, #dacbb2, #f5ecd9 9%);
-    }
+      background: linear-gradient(to left, #e5e5e5, #fdfdfd 9%);}
 
     #right {
-      background: linear-gradient(to right, #dacbb2, #f5ecd9 9%);
+     	background: linear-gradient(to right, #e5e5e5, #fdfdfd 9%);
     }
 
     .page img {
@@ -66,7 +65,7 @@
     }
 
     .leaf .back {
-      background: #ece0ca;
+     	background: #fdfdfd;
       transform: rotateY(180deg);
     }
 
