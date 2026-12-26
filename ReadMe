@@ -1,0 +1,53 @@
+
+# Almaty Mountain Escapes
+Almaty Mountain Escapes is a travel website prototype for exploring Almaty and the surrounding region of Kazakhstan throughout the year. Travellers can browse seasonal activities and accommodation, choose a ready-made tour, or build their own itinerary using the interactive **Map & My Day** planner.
+The map is designed to connect directly to the **Travel Flipbook**. When travellers select a place on the map, they can open a visitor story from its place card. The flipbook opens at the relevant spread, where they can read about the visit and see photos or videos. They can then return to the map card and add the place to **My Day**.
+
+## Tech Stack
+
+- **HTML, CSS and JavaScript** — website structure, styling and interactive features, including map search, category filters, My Day and the Travel Flipbook.
+- **MapLibre GL JS** — renders the interactive map, place markers and pop-up cards.
+- **OpenFreeMap** — provides the base map and map styles.
+- **GeoJSON** — stores location data for accommodation, cultural sites and food stops in `stays.geojson`, `culture.geojson` and `food.geojson`.
+
+## Features
+
+- **Explore by Season** — discover things to do around Almaty in every season, from horse riding and outdoor swimming to snow tubing and ice skating.
+- **Ready-Made Tours** — explore suggested trips to destinations such as Kaindy Lake, Charyn Canyon and the Turgen Gorge waterfalls.
+- **Accommodation** — explore a dedicated section for hotels, guesthouses, eco-villages and countryside resorts. Use the **Stays** filter on the map to see accommodation alongside the places you want to visit.
+- **Map & My Day** — build your own itinerary using the interactive map. Search for places, filter by category and add your chosen sights, activities, accommodation and food stops to **My Day**.
+- **Travel Flipbook** — browse traveller stories, reviews, photographs and videos. The planned map integration opens the flipbook at the spread for the selected place, so you can read about it before deciding whether to add it to **My Day**.
+- **Services & Contact** — explore services such as yurt and tent hire, photography and videography, and event planning. Find the contact options for enquiries about tours, accommodation and services.
+
+
+## How It Works
+
+Use **Map & My Day** to build your own itinerary. This example starts at the **Park of 28 Panfilov Guardsmen**, followed by **Торсық**, lunch at **Pizza Ramen** and a visit to the **Nomad calendar kazakh monument**.
+
+1. Open **Map & My Day** and choose your accommodation as the starting point for the trip.
+2. Start your visit at the **Park of 28 Panfilov Guardsmen**. Then use **Culture & History** to find **Торсық** and open its place card.
+3. If the selected place has a linked traveller review, **Travel Flipbook** opens at the relevant spread. Read the review, look through the photos or watch a video, then return to the place card and decide whether to add the place to **My Day**.
+4. Use **Food & Drink** to find **Pizza Ramen** and add it as a lunch stop. Then add **Nomad calendar kazakh monument** as your final visit.
+5. In **My Day**, set how long you want to spend at each stop. The animated route line uses arrows to show the order of travel. The planner displays the road distance and estimated travel time between stops, the total distance, and the estimated duration of the whole trip, including visits and the return to your accommodation.
+6. If the trip takes longer than the time you have available, try changing the order, shortening a visit, or replacing or removing a stop. The planner updates the route and estimates so you can see what fits into your day.
+
+# ## Getting Started
+
+Open the project folder in VS Code. Right-click `index.html` and select **Open with Live Server**. The site will open in your browser at a local address such as `http://127.0.0.1:5500/index.html`
+
+## Project Structure
+
+- `index.html` — homepage with the seasonal sections, ready-made tours, interactive map and **My Day** planner.
+- `flipbook-soft-test-v2.html` — **Travel Flipbook** reader used for both the homepage preview and the full-size view.
+- `css/` — stylesheets for the website and flipbook.
+- `stays.geojson` — accommodation locations.
+- `culture.geojson` — museums, monuments and other cultural and historical places.
+- `food.geojson` — cafés, restaurants and other food stops.
+- `images/` and `videos/` — media used across the website and flipbook.
+
+## Credits
+
+- **Design and development:** Nurzhamal Bektassova, Interactive Design Major Project at MCAST.
+- **Map rendering:** [MapLibre GL JS](https://maplibre.org/).
+- **Base map and map styles:** [OpenFreeMap](https://openfreemap.org/).
+- **Map data:** [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright), available under the Open Database License (ODbL).
