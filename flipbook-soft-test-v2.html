@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Travel Flipbook — Soft Page Test</title>
+  <link rel="stylesheet" href="css/flipbook-soft.css">
+  
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Travel Flipbook</h1>
+      <label>View
+        <select id="view">
+          <option value="reader">Large reader</option>
+          <option value="preview">Homepage preview</option>
+        </select>
+      </label>
+    </header>
+
+    <div class="stage" id="stage" data-view="reader">
+      <!-----the left arrow:-->
+      <button id="previous" class="page-arrow" type="button"
+        aria-label="Previous page" disabled>‹</button>
+      <div id="book">
+         <!-- ---------- Page 1: Big Almaty Lake ---------- -->
+<section class="sheet" data-density="soft">
+  <article class="story">
+    <p><strong>Visitor Stories</strong></p>
+    <h2>A beautiful Big Almaty Lake</h2>
+
+    <div class="byline">
+      <p>By Enn Wilson<br>Germany</p>
+      <img src="images/enn.jpg" alt="Enn Wilson">
+    </div>
+
+    <p>Big Almaty Lake was a highlight of my trip to Kazakhstan. At 2,511 metres above sea level, the air felt crisp and the water was bright turquoise against the mountains.</p>
+
+    <p>While exploring the surrounding mountains, we also came across natural mineral springs with cold, fresh drinking water 💧 and even natural hot springs ♨️. We learned that locals visit the hot springs to relax and for their traditional healing benefits. It was one of my favourite days in Almaty.</p>
+
+    <div class="photos">
+      <img src="images/bao.jpg" alt="Big Almaty Lake">
+      <img src="images/bao1.jpg" alt="Natural springs in the mountains">
+    </div>
+  </article>
+</section>
+
+<!-- ---------- Page 2: Charyn Canyon ---------- -->
+<section class="sheet" data-density="soft">
+  <article class="story">
+    <h2>An amazing trip to Charyn Canyon</h2>
+
+    <div class="byline">
+      <p>By Hidayat &amp; Indri Yorianta<br>Indonesia</p>
+      <img src="images/indonesia.jpg" alt="Hidayat and Indri Yorianta">
+    </div>
+
+    <p>My husband and I really enjoyed our trip to Charyn Canyon! The park is home to a 12-km-long canyon, one of the largest in the world. The Charyn River carved the canyon, and its multicoloured cliffs and unusual rock formations were spectacular. The journey typically takes around three to four hours from Almaty. Our tour guide, Mr Nur, was excellent. He was professional, knew the area really well and spoke fluent English. He made the whole trip even more enjoyable, and the three of us shared plenty of laughs along the way. We’d happily do it again!</p>
+
+    <div class="photos">
+      <img src="images/charynreview.jpg" alt="Charyn Canyon">
+      <img src="images/charynreview1.jpg" alt="Another view of Charyn Canyon">
+    </div>
+  </article>
+</section>
+        <section class="sheet" data-density="soft">
+          <article class="story">
+            <h2>Altyn Emel. Singing dune</h2>
+            <div class="byline">
+  <p>By Nelli Uzarova<br>Russia</p>
+  <img src="images/nelli1.jpg" alt="Nelli Uzarova">
+</div>
+            <p>We spent the day exploring Altyn Emel by jeep. There were seven of us, from Kazakhstan, Russia, Ukraine, Australia, and the United States. We’d only just met, but once we got chatting, we laughed a lot and shared lunch along the way.
+            Driving off-road through mountains, hills, and valleys felt surreal. The views were incredible, and we stopped to stretch our legs and take photos.
+            What surprised me most was how dramatically the landscape changed, from dunes and open steppe to the green Ili River Delta, where you can spot many different kinds of birds.</p>
+            <div class="photos">
+              <img src="images/nelli.jpg" alt="The group visiting Altyn Emel">
+              <img src="images/altinem.jpg" alt="The Singing Dune">
+            </div>
+          </article>
+        </section>
+        <section class="sheet" data-density="soft">
+          <article class="story">
+            <h2>Ak-bulak Mountain Resort</h2>
+          <div class="byline">
+  <p>By Enn Wilson<br>Germany</p>
+  <img src="images/enn.jpg" alt="Enn Wilson">
+</div>
+            <p>I visited Ak-bulak, and it was a wonderfully refreshing getaway. Ak-bulak offers a peaceful retreat filled with stunning natural scenery, fresh mountain air, and a calm, relaxing atmosphere.</p>
+            <video controls muted loop playsinline preload="metadata" aria-label="Ak-Bulak mountain landscape">
+              <source src="videos/akbulakvideo.mp4" type="video/mp4">
+            </video>
+            <p>A real highlight for me was the 4,800-meter 🚡 cable car—as you ascend higher and higher, the noise and rush of everyday life disappear completely, and the views and scenery around you become overwhelmingly beautiful.</p>
+          </article>
+        </section>
+        <section class="sheet" data-density="soft">
+          <article class="story"><h2>Next spread</h2><p>Turn back to check the reverse page turn.</p></article>
+        </section>
+        <section class="sheet" data-density="soft">
+          <article class="story"><h2>End of test</h2></article>
+        </section>
+      </div> <!-- конец #book -->
+       <!-----the right arrow:-->
+        <button id="next" class="page-arrow" type="button"
+              aria-label="Next page" disabled>›</button>
+    </div><!-- конец .stage -->
+
+     <nav aria-label="Flipbook page count">
+      <span id="counter" aria-live="polite"></span>
+    </nav>
+    <p id="status" role="status"></p>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
+  <script>
+    const book = document.querySelector("#book");
+    const stage = document.querySelector("#stage");
+    const previous = document.querySelector("#previous");
+    const next = document.querySelector("#next");
+    const counter = document.querySelector("#counter");
+    const status = document.querySelector("#status");
+
+    function initialize() {
+      if (!window.St?.PageFlip) {
+        status.textContent = "The page-turn library could not load. Check your internet connection and reload.";
+        return;
+      }
+
+      const flip = new St.PageFlip(book, {
+        width: 480,
+        height: 580,
+        size: "stretch",
+        minWidth: 140,
+        maxWidth: 500,
+        minHeight: 169,
+        maxHeight: 605,
+        showCover: false,
+        usePortrait: false,
+        useMouseEvents: false,
+        mobileScrollSupport: false,
+        flippingTime: 800
+      });
+
+      let turning = false;
+
+      function updateControls() {
+        const first = flip.getCurrentPageIndex();
+        const total = flip.getPageCount();
+        counter.textContent = `Pages ${first + 1}–${Math.min(first + 2, total)} of ${total}`;
+        previous.disabled = turning || first === 0;
+        next.disabled = turning || first + 2 >= total;
+      }
+
+      flip.on("init", updateControls);
+      flip.on("flip", updateControls);
+      flip.on("changeState", ({ data }) => {
+        turning = data !== "read";
+        updateControls();
+      });
+      flip.loadFromHTML(book.querySelectorAll(".sheet"));
+
+      previous.addEventListener("click", () => flip.flipPrev());
+      next.addEventListener("click", () => flip.flipNext());
+
+      let width = 0;
+      const observer = new ResizeObserver(() => {
+        if (stage.clientWidth === width) return;
+        width = stage.clientWidth;
+        flip.update();
+      });
+      observer.observe(stage);
+
+      document.querySelector("#view").addEventListener("change", (event) => {
+        stage.dataset.view = event.target.value;
+      });
+    }
+if (new URLSearchParams(location.search).get("view") === "preview") {
+  document.querySelector("#stage").dataset.view = "preview";
+  document.querySelector("#view").value = "preview";
+  document.querySelector("header").hidden = true;
+}
+    initialize();
+  </script>
+</body>
+</html>

@@ -11,12 +11,12 @@
 <body>
   <main>
     <h1>Travel Flipbook</h1>
-
+<div id="book-stage">
     <div class="book" id="book">
       <div class="page" id="left"></div>
       <div class="page" id="right"></div>
     </div>
-
+</div>
     <nav aria-label="Flipbook controls">
       <button id="previous" type="button">Previous</button>
       <span id="counter" aria-live="polite"></span>
@@ -27,13 +27,12 @@
  <div id="pages" hidden>
 <template>
   <article class="visitor-story">
-   <div class="story-heading">
-  <div>
-    <h2>Short visitor story</h2>
-    <p>By Enn Wilson</p>
-    <p class="story-subtitle">A beautiful Big Almaty Lake</p>
-  </div>
+<h2>Visitor Stories</h2>
 
+<h3 class="story-subtitle">A beautiful Big Almaty Lake</h3>
+
+<div class="story-heading">
+  <p>By Enn Wilson <br>Germany </p>
   <img class="story-avatar" src="images/enn.jpg" alt="Enn Wilson">
 </div>
     <p>Big Almaty Lake was a highlight of my trip to Kazakhstan. At 2,511 metres above sea level, the air felt crisp and the water was bright turquoise against the mountains.</p>
@@ -50,109 +49,182 @@
 </div>
   </article>
 </template>
-  <template>2</template>
-  <template>3</template>
-  <template>4</template>
+ <!-- Charyn Canyon template -->
+  <template> 
+    <article class="visitor-story">
+
+
+<h3 class="story-subtitle">An amazing trip to Charyn Canyon</h3>
+
+<div class="story-heading">
+  <p>By Hidayat &amp; Indri  Yorianta<br> Indonesia</p>
+  <img class="story-avatar" src="images/indonesia.jpg" alt="Enn Wilson">
+</div>
+    <p>My husband and I really enjoyed our trip to Charyn Canyon! The park is home to a 12-km-long canyon, one of the largest in the world. The Charyn River carved the canyon, and its multicoloured cliffs and unusual rock formations were spectacular. The journey typically takes around three to four hours from Almaty. Our tour guide, Mr Nur, was excellent. He was professional, knew the area really well and spoke fluent English. He made the whole trip even more enjoyable, and the three of us shared plenty of laughs along the way. We’d happily do it again!</p>
+
+ <div class="story-photos">
+  <figure>
+    <img src="images/charynreview.jpg" alt="Charyn Canyon">
+  </figure>
+  <figure>
+    <img src="images/charynreview1.jpg" alt="Charyn Canyon1">
+  </figure>
+</div>
+  </article>
+</template>
+ <!-- Altyn Emel template -->
+  <template>   
+     <article class="visitor-story">
+
+
+<h3 class="story-subtitle">Altyn Emel. Singing dune</h3>
+
+<div class="story-heading">
+  <p>By Nelli Uzarova <br> Russia</p>
+  <img class="story-avatar" src="images/nelli1.jpg" alt="Enn Wilson">
+</div>
+    <p>We spent the day exploring Altyn Emel by jeep. There were seven of us, from Kazakhstan, Russia, Ukraine,Australia, and the United States. We’d only just met, but once we got chatting, we laughed a lot and shared lunch along the way.
+Driving off-road through mountains, hills, and valleys felt surreal. The views were incredible, and we stopped to stretch our legs and take photos. 
+What surprised me most was how dramatically the landscape changed, from dunes and open steppe to the green Ili River Delta, where you can spot many different kinds of birds.</p>
+ <div class="story-photos">
+  <figure>
+    <img src="images/nelli.jpg" alt="Charyn Canyon">
+  </figure>
+  <figure>
+    <img src="images/altinem.jpg" alt="Charyn Canyon1">
+  </figure>
+</div>
+  </article>
+</template>
+ <!-- Akbulak template -->
+  <template><article class="visitor-story">
+
+
+<h3 class="story-subtitle">Ak-bulak Mountain Resort </h3>
+
+<div class="story-heading">
+  <p>By Enn Wilson <br>Germany </p>
+  <img class="story-avatar" src="images/enn.jpg" alt="Enn Wilson">
+</div>
+    <p>I visited Ak-bulak, and it was a wonderfully refreshing getaway. Ak-bulak offers a peaceful retreat filled with stunning natural scenery, fresh mountain air, and a calm, relaxing atmosphere.</p>
+<video class="story-video" controls loop muted playsinline
+       aria-label="Ak-Bulak mountain landscape">
+  <source src="videos/akbulakvideo.mp4" type="video/mp4">
+</video>
+<br>
+    <p>A real highlight for me was the 4,800-meter 🚡 cable car—as you ascend higher and higher, the noise and rush of everyday life disappear completely, and the views and scenery around you become overwhelmingly beautiful.</p>
+
+
+  </article>
+</template>
   <template>5</template>
   <template>6</template>
 </div>
   </main>
+<script>
+  const flipbookView = new URLSearchParams(location.search).get("view");
+  const isPreview = flipbookView === "preview";
+  const isReader = flipbookView === "reader";
 
-  <script>
-    if (new URLSearchParams(location.search).get("view") === "reader") {
-  document.body.classList.add("reader-view");
-}
-    const pages = [...document.querySelectorAll("#pages template")];
-    const book = document.querySelector("#book");
-    const left = document.querySelector("#left");
-    const right = document.querySelector("#right");
-    const previous = document.querySelector("#previous");
-    const next = document.querySelector("#next");
-    const counter = document.querySelector("#counter");
-    const mobile = window.matchMedia("(max-width: 600px)");
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  document.body.classList.toggle("preview-view", isPreview);
+  document.body.classList.toggle("reader-view", isReader);
 
-    let currentPage = 0;
-    let turning = false;
+  const pages = [...document.querySelectorAll("#pages template")];
+  const book = document.querySelector("#book");
+  const left = document.querySelector("#left");
+  const right = document.querySelector("#right");
+  const previous = document.querySelector("#previous");
+  const next = document.querySelector("#next");
+  const counter = document.querySelector("#counter");
+  const mobile = window.matchMedia(isPreview ? "not all" : "(max-width: 600px)");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-    function fillPage(container, index) {
-      container.replaceChildren();
-      if (pages[index]) {
-        container.append(pages[index].content.cloneNode(true));
-      }
+  let currentPage = 0;
+  let turning = false;
+
+  function fillPage(container, index) {
+    container.replaceChildren();
+    if (pages[index]) {
+      container.append(pages[index].content.cloneNode(true));
     }
+  }
 
-    function render() {
-      const step = mobile.matches ? 1 : 2;
-      fillPage(left, currentPage);
-      fillPage(right, mobile.matches ? -1 : currentPage + 1);
-      counter.textContent =
-        `${Math.floor(currentPage / step) + 1} / ${Math.ceil(pages.length / step)}`;
-      previous.disabled = currentPage === 0;
-      next.disabled = currentPage + step >= pages.length;
-    }
+  function render() {
+    const step = mobile.matches ? 1 : 2;
+    fillPage(left, currentPage);
+    fillPage(right, mobile.matches ? -1 : currentPage + 1);
+    counter.textContent =
+      `${Math.floor(currentPage / step) + 1} / ${Math.ceil(pages.length / step)}`;
+    previous.disabled = currentPage === 0;
+    next.disabled = currentPage + step >= pages.length;
+  }
 
-    async function turn(direction) {
-      const singlePage = mobile.matches;
-      const step = singlePage ? 1 : 2;
-      const target = currentPage + direction * step;
+  async function turn(direction) {
+    const singlePage = mobile.matches;
+    const step = singlePage ? 1 : 2;
+    const target = currentPage + direction * step;
 
-      if (turning || target < 0 || target >= pages.length) return;
+    if (turning || target < 0 || target >= pages.length) return;
 
-      if (reducedMotion.matches) {
-        currentPage = target;
-        render();
-        return;
-      }
-
-      turning = true;
-      const forward = direction === 1;
-      const leaf = document.createElement("div");
-      leaf.className = forward ? "leaf" : "leaf backward";
-      leaf.setAttribute("aria-hidden", "true");
-      leaf.inert = true;
-
-      const front = document.createElement("div");
-      const back = document.createElement("div");
-      front.className = "page";
-      back.className = "page back";
-
-      fillPage(front, currentPage + (forward && !singlePage ? 1 : 0));
-      if (!singlePage) fillPage(back, target + (forward ? 0 : 1));
-
-      leaf.append(front, back);
-      book.append(leaf);
-
-      if (singlePage) {
-        fillPage(left, target);
-      } else if (forward) {
-        fillPage(right, target + 1);
-      } else {
-        fillPage(left, target);
-      }
-
-      const angle = singlePage ? 90 : 180;
-      await leaf.animate(
-        [{ transform: "rotateY(0deg)" }, { transform: `rotateY(${-direction * angle}deg)` }],
-        { duration: 650, easing: "ease-in-out", fill: "forwards" }
-      ).finished;
-
-      leaf.remove();
-      currentPage = mobile.matches ? target : target - target % 2;
-      turning = false;
+    if (reducedMotion.matches) {
+      currentPage = target;
       render();
+      return;
     }
 
-    previous.addEventListener("click", () => turn(-1));
-    next.addEventListener("click", () => turn(1));
+    turning = true;
+    const forward = direction === 1;
+    const leaf = document.createElement("div");
+    leaf.className = forward ? "leaf" : "leaf backward";
+    leaf.setAttribute("aria-hidden", "true");
+    leaf.inert = true;
 
-    mobile.addEventListener("change", () => {
-      if (turning) return;
-      if (!mobile.matches) currentPage -= currentPage % 2;
-      render();
-    });
+    const front = document.createElement("div");
+    const back = document.createElement("div");
+    front.className = "page";
+    back.className = "page back";
 
+    fillPage(front, currentPage + (forward && !singlePage ? 1 : 0));
+    if (!singlePage) {
+      fillPage(back, target + (forward ? 0 : 1));
+    }
+
+    leaf.append(front, back);
+    book.append(leaf);
+
+    if (singlePage) {
+      fillPage(left, target);
+    } else if (forward) {
+      fillPage(right, target + 1);
+    } else {
+      fillPage(left, target);
+    }
+
+    const angle = singlePage ? 90 : 180;
+    await leaf.animate(
+      [
+        { transform: "rotateY(0deg)" },
+        { transform: `rotateY(${-direction * angle}deg)` }
+      ],
+      { duration: 650, easing: "ease-in-out", fill: "forwards" }
+    ).finished;
+
+    leaf.remove();
+    currentPage = mobile.matches ? target : target - target % 2;
+    turning = false;
     render();
-  </script>
+  }
+
+  previous.addEventListener("click", () => turn(-1));
+  next.addEventListener("click", () => turn(1));
+
+  mobile.addEventListener("change", () => {
+    if (turning) return;
+    if (!mobile.matches) currentPage -= currentPage % 2;
+    render();
+  });
+
+  render();
+</script>
 </body>
 </html>

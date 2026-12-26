@@ -20,7 +20,7 @@
 </head>
 
 <body>
-  !-- ---------- Hero Section---------- --
+  <!-- ---------- Hero Section---------- -->
   <section class="home-hero" aria-labelledby="home-title">
   <video autoplay muted loop playsinline 
          aria-label="Almaty mountain landscape">
@@ -78,7 +78,8 @@
     <button type="submit" aria-label="Close Travel Flipbook" autofocus>×</button>
   </form>
 
- <iframe src="flipbook.html?view=reader" title="Travel Flipbook reader"></iframe>
+<iframe src="flipbook-soft-test-v2.html"
+        title="Travel Flipbook reader"></iframe>
 </dialog>
 <!-- ---------- Explore by Season ---------- -->
 <section class="home-seasons" aria-labelledby="seasons-title">
@@ -155,7 +156,7 @@
   </header>
 
   <section aria-label="Find places">
-    <label for="search">Search towns and attractions</label>
+    <label for="search">Search the map</label>
     <input id="search" type="search" autocomplete="off"
            placeholder="Try Golden Man, Esik or Bayern">
     <div id="results" aria-live="polite"></div>
@@ -216,7 +217,18 @@
       }
     };
 
-    const places = [
+   const places = [
+      ["Aksai Gorge Trailhead", "nature", 76.78559, 43.10751,
+        "Аксайское ущелье Аксайский скит начало тропы Коклайсай Аксай шатқалы",
+        "Start of the walking trail to Aksai Skete"],
+      ["Aksai Skete", "culture", 76.7765685, 43.0996726,
+        "Аксайский скит Аксайская пустынь Aksai Monastery Aksay Skit"],
+      ["Qulpynai Bakery (Akzhar)", "food", 76.801896, 43.177872,
+        "Құлпынай Кулпынай Акжар Ақжар",
+        "29/12 Eginsu Street, Akzhar"],
+      ["Qauap-food", "food", 76.829003, 43.191651,
+        "Qauap Food Кауап Таусамалы",
+        "52 Telzhan Shonanuly Street, Tausamaly"],
       ["Lake Esik", "nature", 77.4841268, 43.2527937, "Есік көлі Issyk"],
       ["Issyk Museum-Reserve", "culture", 77.3959952, 43.3910766,
         "Golden Man Altyn Adam Алтын Адам Есік музей-қорығы"],
@@ -238,7 +250,7 @@
         "Есік қорған кен орны"],
       ["Arch", "culture", 77.3917617, 43.3949655, "Арка"],
       ["Ancient Talgar", "culture", 77.2214392, 43.2784104, "Ежелгі Талғар"],
-      ["Terrasa", "food", 77.2069656, 43.2687576, ""],
+      ["Terrasa","food", 77.2069656, 43.2687576, ""],
       ["ForelKZ", "food", 77.4990213, 43.3008974, ""],
       ["Birge Tour Almaty", "activity", 77.3736555, 43.3032821,
         "horse riding конная прогулка"],
@@ -304,7 +316,7 @@
       }
     }
 
-    for (const place of places) {
+    function addPlaceMarker(place) {
       const kind = categories[place.category];
       const icon = button("", () => {});
       icon.className = "place-marker";
@@ -346,6 +358,8 @@
         .setPopup(place.popup)
         .addTo(map);
     }
+
+    places.forEach(addPlaceMarker);
 
     const categoryBar = document.querySelector("#categories");
     let activeCategory = "all";
@@ -436,12 +450,88 @@
     }
 
     styleBar.querySelectorAll("button")[1].click();
+
+    async function loadPlaces(filename, category) {
+      const response = await fetch("./" + filename);
+      if (!response.ok) throw new Error("HTTP " + response.status);
+
+      const data = await response.json();
+      if (data.type !== "FeatureCollection" || !Array.isArray(data.features)) {
+        throw new Error("Invalid GeoJSON");
+      }
+
+      const knownPlaces = places.filter(place => place.category === category).map(place => ({
+        coordinates: place.coordinates,
+        names: [place.name, place.aliases].filter(Boolean).map(normalise)
+      }));
+
+      for (const feature of data.features) {
+        const properties = feature?.properties ?? {};
+        // Qauap-food is already listed above at the same street address.
+        if (feature?.id === "way/775239879") continue;
+        const geometry = feature?.geometry;
+        if (geometry?.type !== "Point" || !Array.isArray(geometry.coordinates)) continue;
+
+        const [longitude, latitude] = geometry.coordinates;
+        if (!Number.isFinite(longitude) || !Number.isFinite(latitude) ||
+            Math.abs(longitude) > 180 || Math.abs(latitude) > 90) continue;
+
+        const names = [properties["name:en"], properties.name,
+          properties["name:ru"], properties["name:kk"], properties.int_name]
+          .filter(value => typeof value === "string" && value.trim())
+          .map(value => value.trim());
+        if (!names.length) continue;
+
+        const keys = names.map(normalise);
+        const duplicate = knownPlaces.some(knownPlace => {
+          const [existingLongitude, existingLatitude] = knownPlace.coordinates;
+          const distance = Math.hypot(
+            (existingLongitude - longitude) * Math.cos(latitude * Math.PI / 180),
+            existingLatitude - latitude
+          );
+          return distance < 0.00001 ||
+            (distance < 0.0014 && keys.some(key => knownPlace.names.includes(key)));
+        });
+        if (duplicate) continue;
+
+        const place = {
+          name: names[0],
+          aliases: [...new Set(names.slice(1))].join(" "),
+          category,
+          coordinates: [longitude, latitude],
+          address: [
+            [properties["addr:street"], properties["addr:housenumber"]]
+              .filter(Boolean).join(" "),
+            properties["addr:city"] || properties["addr:place"]
+          ].filter(Boolean).join(", ")
+        };
+        addPlaceMarker(place);
+        places.push(place);
+        knownPlaces.push({ coordinates: place.coordinates, names: keys });
+      }
+
+      const activeButton = categoryBar.querySelector('button[aria-pressed="true"]');
+      setCategory(activeCategory, activeButton);
+      if (search.value && document.activeElement === search) {
+        search.dispatchEvent(new Event("input"));
+      }
+    }
+
+    for (const [filename, category] of [
+      ["stays.geojson", "stay"],
+      ["culture.geojson", "culture"],
+      ["food.geojson", "food"]
+    ]) {
+      loadPlaces(filename, category).catch(error => {
+        console.warn("Could not load " + filename + ":", error.message);
+      });
+    }
   </script>
 
 <!-- ---------- Flipbook---------- -->
   <section class="home-flipbook" aria-labelledby="flipbook-title">
   <iframe class="home-flipbook-preview"
-          src="flipbook.html"
+     src="flipbook-soft-test-v2.html?view=preview"
           title="Interactive Travel Flipbook"
           loading="lazy"></iframe>
 

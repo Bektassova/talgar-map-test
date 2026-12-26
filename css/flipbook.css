@@ -51,6 +51,7 @@
       pointer-events: none;
       transform-origin: left center;
       transform-style: preserve-3d;
+      will-change: transform;
     }
 
     .leaf.backward {
@@ -133,18 +134,32 @@
   height: 100%;
   object-fit: cover;
 }
+.visitor-story .story-video {
+  display: block;
+  width: 100%;
+  height: 194px;
+  object-fit: cover;
+}
+.visitor-story .story-video + p:last-child {
+  margin: 0;
+}
+
+.page:has(.story-video) {
+  padding-bottom: 24px;
+}
 .story-heading {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 48px;
+grid-template-columns: minmax(0, 1fr) 52px;
   align-items: start;
   gap: 12px;
 }
 
 .visitor-story .story-avatar {
-  width: 48px;
-  height: 48px;
+  width: 52px;
+  height: 52px;
   border-radius: 50%;
   object-fit: cover;
+  transform: translate(-55px,-16px);
 }
 body.reader-view {
   padding: 20px clamp(16px, 4vw, 64px);
@@ -165,4 +180,72 @@ body.reader-view {
 
 .reader-view .book {
   height: max(280px, calc(100dvh - 132px));
+}
+/* Same page layout at every display size */
+
+
+.page {
+  min-height: 0;
+  padding: 32px 40px;
+}
+
+.visitor-story {
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.story-photos figure {
+  aspect-ratio: 7 / 6;
+}
+
+body.preview-view {
+  padding: 0;
+  background: transparent;
+  color: #32271f;
+}
+
+.preview-view h1 {
+  display: none;
+}
+
+.preview-view .book {
+
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.preview-view #right {
+  display: grid;
+}
+
+.preview-view .leaf {
+  inset: 0 0 0 50%;
+}
+
+.preview-view .leaf.backward {
+  inset: 0 50% 0 0;
+}
+
+@media (max-width: 600px) {
+  body:not(.preview-view) .book {
+ 
+  }
+}
+/* Match the turning sheet to the stationary pages. */
+.leaf:not(.backward) > .page:not(.back),
+.leaf.backward > .page.back {
+  background: linear-gradient(to right, #e5e5e5, #fdfdfd 9%);
+}
+
+.leaf:not(.backward) > .page.back,
+.leaf.backward > .page:not(.back) {
+  background: linear-gradient(to left, #e5e5e5, #fdfdfd 9%);
+}
+
+@media (max-width: 600px) {
+  body:not(.preview-view) .leaf > .page:not(.back) {
+    background: linear-gradient(to left, #e5e5e5, #fdfdfd 9%);
+  }
+}
+#book-stage {
+  display: contents;
 }

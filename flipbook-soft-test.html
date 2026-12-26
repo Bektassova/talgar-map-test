@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Travel Flipbook — Soft Page Test</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 20px; background: #f5f0e7; color: #32271f; font: 16px system-ui, sans-serif; }
+    main { max-width: 1000px; margin: auto; }
+    h1 { font-size: 1.25rem; margin: 0; }
+    header, nav { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    header { justify-content: space-between; margin-bottom: 16px; }
+    nav { justify-content: center; margin-top: 16px; }
+    button, select { font: inherit; }
+    .stage { width: min(100%, 116dvh); margin-inline: auto; }
+    .stage[data-view="preview"] { width: min(100%, 600px); }
+    #book { width: 100%; }
+    .sheet { background: #fdfdfd; border: 1px solid #ded9ce; container-type: inline-size; }
+    .story { height: 100%; overflow: auto; padding: 7%; font: clamp(11px, 3.6cqw, 18px) / 1.4 Georgia, serif; }
+    h2 { margin: 0 0 .45em; font-size: 1.28em; }
+    p { margin: 0 0 .65em; }
+    .stage[data-view="preview"] .story { padding: 5%; line-height: 1.3; }
+    .photos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5em; }
+    .photos img, video { display: block; width: 100%; background: #e7e1d7; }
+    .photos img { aspect-ratio: 4 / 3; object-fit: cover; }
+    video { aspect-ratio: 2 / 1; object-fit: contain; margin-bottom: .65em; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Travel Flipbook</h1>
+      <label>View
+        <select id="view">
+          <option value="reader">Large reader</option>
+          <option value="preview">Homepage preview</option>
+        </select>
+      </label>
+    </header>
+
+    <div class="stage" id="stage" data-view="reader">
+      <div id="book">
+        <section class="sheet" data-density="soft">
+          <article class="story">
+            <h2>Altyn Emel. Singing dune</h2>
+            <p>By Nelli Uzarova<br>Russia</p>
+            <p>We spent the day exploring Altyn Emel by jeep. There were seven of us, from Kazakhstan, Russia, Ukraine, Australia, and the United States. We’d only just met, but once we got chatting, we laughed a lot and shared lunch along the way.
+            Driving off-road through mountains, hills, and valleys felt surreal. The views were incredible, and we stopped to stretch our legs and take photos.
+            What surprised me most was how dramatically the landscape changed, from dunes and open steppe to the green Ili River Delta, where you can spot many different kinds of birds.</p>
+            <div class="photos">
+              <img src="images/nelli.jpg" alt="The group visiting Altyn Emel">
+              <img src="images/altinem.jpg" alt="The Singing Dune">
+            </div>
+          </article>
+        </section>
+        <section class="sheet" data-density="soft">
+          <article class="story">
+            <h2>Ak-bulak Mountain Resort</h2>
+            <p>By Enn Wilson<br>Germany</p>
+            <p>I visited Ak-bulak, and it was a wonderfully refreshing getaway. Ak-bulak offers a peaceful retreat filled with stunning natural scenery, fresh mountain air, and a calm, relaxing atmosphere.</p>
+            <video controls muted loop playsinline preload="metadata" aria-label="Ak-Bulak mountain landscape">
+              <source src="videos/akbulakvideo.mp4" type="video/mp4">
+            </video>
+            <p>A real highlight for me was the 4,800-meter 🚡 cable car—as you ascend higher and higher, the noise and rush of everyday life disappear completely, and the views and scenery around you become overwhelmingly beautiful.</p>
+          </article>
+        </section>
+        <section class="sheet" data-density="soft">
+          <article class="story"><h2>Next spread</h2><p>Turn back to check the reverse page turn.</p></article>
+        </section>
+        <section class="sheet" data-density="soft">
+          <article class="story"><h2>End of test</h2></article>
+        </section>
+      </div>
+    </div>
+
+    <nav aria-label="Flipbook controls">
+      <button id="previous" type="button" disabled>Previous</button>
+      <span id="counter" aria-live="polite"></span>
+      <button id="next" type="button" disabled>Next</button>
+    </nav>
+    <p id="status" role="status"></p>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
+  <script>
+    const book = document.querySelector("#book");
+    const stage = document.querySelector("#stage");
+    const previous = document.querySelector("#previous");
+    const next = document.querySelector("#next");
+    const counter = document.querySelector("#counter");
+    const status = document.querySelector("#status");
+
+    function initialize() {
+      if (!window.St?.PageFlip) {
+        status.textContent = "The page-turn library could not load. Check your internet connection and reload.";
+        return;
+      }
+
+      const flip = new St.PageFlip(book, {
+        width: 480,
+        height: 580,
+        size: "stretch",
+        minWidth: 140,
+        maxWidth: 500,
+        minHeight: 169,
+        maxHeight: 605,
+        showCover: false,
+        usePortrait: false,
+        useMouseEvents: false,
+        mobileScrollSupport: false,
+        flippingTime: 800
+      });
+
+      let turning = false;
+
+      function updateControls() {
+        const first = flip.getCurrentPageIndex();
+        const total = flip.getPageCount();
+        counter.textContent = `Pages ${first + 1}–${Math.min(first + 2, total)} of ${total}`;
+        previous.disabled = turning || first === 0;
+        next.disabled = turning || first + 2 >= total;
+      }
+
+      flip.on("init", updateControls);
+      flip.on("flip", updateControls);
+      flip.on("changeState", ({ data }) => {
+        turning = data !== "read";
+        updateControls();
+      });
+      flip.loadFromHTML(book.querySelectorAll(".sheet"));
+
+      previous.addEventListener("click", () => flip.flipPrev());
+      next.addEventListener("click", () => flip.flipNext());
+
+      let width = 0;
+      const observer = new ResizeObserver(() => {
+        if (stage.clientWidth === width) return;
+        width = stage.clientWidth;
+        flip.update();
+      });
+      observer.observe(stage);
+
+      document.querySelector("#view").addEventListener("change", (event) => {
+        stage.dataset.view = event.target.value;
+      });
+    }
+
+    initialize();
+  </script>
+</body>
+</html>

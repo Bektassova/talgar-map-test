@@ -496,6 +496,7 @@ font-weight: 700;
   cursor: pointer;
 }
 
+html:has(.flipbook-dialog[open]),
 body:has(.flipbook-dialog[open]) {
   overflow: hidden;
 }
